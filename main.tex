@@ -1,0 +1,188 @@
+% This latex is build with xelatex 2026 on overleaf and locally
+
+% CUHK Grad. School's requirements on thesis format. Check:
+%   https://www.gradsch.cuhk.edu.hk/pgstudent/gsinfo/research/Chapter%206.html
+
+\documentclass[12pt,a4paper]{report}
+
+
+
+% Handels fonts
+% CUHK has no limitations on font-types
+\usepackage{fontspec}
+
+% enable Chinese font
+% The warning message can be safely ignored 
+%Package fontspec Warning: Font "FandolSong-Regular" does not contain requested Script "CJK".
+\usepackage{xeCJK}
+
+% set up margins, styles and spacing required by CUHK Grad-School
+% 4 cm margin for binding edge, 2.55 cm for outer edge
+\usepackage[inner=4cm, outer=2.55cm, top=2.55cm, bottom=2.55cm]{geometry}
+\usepackage{setspace}
+\input{format/style}
+
+% 1.5 line spacing for normal texts but up to 2 line spacing is allowed
+\setstretch{1.5}
+
+
+
+
+%%
+% Figure realted package 
+% Set caption label and separator to bold
+\usepackage{caption}
+\captionsetup{labelfont=bf}
+
+% Provides support for subcaptions (captions within subfigures).
+\usepackage{subcaption}
+
+% Enhances support for graphics handling, including options for rotating and scaling images.
+\usepackage{graphicx}
+
+% Used to strictly enforce the placement of figures and other floats at the exact location in the LaTeX code.
+\usepackage{float}
+
+% package for draw figures
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows,positioning}
+
+% Allows for the inclusion of SVG (Scalable Vector Graphics) directly into the LaTeX document.
+\usepackage{svg}
+
+% For rotating figures, tables (including their captions)
+\usepackage{rotating}
+
+% for tree diagram
+\usepackage{forest}
+
+
+
+
+
+%%
+% Table related package
+
+% Enables tables with adjustable-width columns; particularly useful for creating tables that span the width of the page.
+\usepackage{tabularx}
+
+% Provides extra commands to enhance the quality of table rules, allowing for the creation of more professional looking tables.
+\usepackage{booktabs}
+
+% Allows for resizing and aligning of tables and other objects within a box, making it easier to fit tables into various spaces.
+\usepackage{adjustbox}
+
+% Facilitates the creation of tables that can have cells spanning multiple rows, useful for organizing complex data sets.
+\usepackage{multirow}
+
+
+
+
+
+%%
+% Misc
+% for formulars
+\usepackage{amsmath}
+
+
+
+
+%%=====================================
+%% Bibliography management with natbib
+
+% for 'authoryear' citation style, CUHK has no limitations on bibliography style
+\usepackage[authoryear,square]{natbib} 
+\def\cite{\citep}
+\bibliographystyle{apalike}
+
+
+% Switch the ref  color to black for the printing
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=magenta]{hyperref}
+%\usepackage[colorlinks=true,linkcolor=black,citecolor=black]{hyperref}
+
+
+%%
+% Managment of glossaries and acronyms
+\usepackage[indexonlyfirst]{glossaries}
+\makeglossaries
+\loadglsentries{sections/acronym.and.glossary.tex}
+
+
+
+% show subsubsections and beyond in table of contents
+\setcounter{tocdepth}{4}
+\setcounter{secnumdepth}{3}
+
+
+
+
+
+%%==========================
+% begin of main body
+\begin{document}
+
+\thesistitle{Advancing Genomic Research with Deep Learning and Nanopore Sequencing}
+
+
+
+% the graduate school requires this caption style for name and degree etc.
+\authorname{ZHAO, Xing}
+\degree{Doctor of Philosophy}
+% the graduate school requires the full programme name
+\programme{Orthopaedics and Traumatology}
+\institution{The Chinese University of Hong Kong}
+\submitdate{June 2026}
+
+
+% Graduate school specified this style
+\committee{
+	Professor A (Chair)\\
+	Professor SUN Hao (Thesis Supervisor)\\
+	Professor B (Committee Member)\\
+	Professor C (External Examiner)
+}
+
+
+
+\coverpage
+
+\pagenumbering{roman}
+\abstractpage
+
+\acknowledgementpage
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\setglossarystyle{listgroup}
+\printglossary[title=Glossaries and Acronyms, toctitle=Glossaries and Acronyms]
+
+
+\newpage
+\setcounter{page}{0}
+\pagenumbering{arabic}
+\pagestyle{headings}
+
+
+
+% main chapters
+\input{sections/introduction.tex}
+\input{sections/conclusion.tex}
+
+
+% supplememntary fig and tables
+\appendix
+\input{sections/supp.figure.tex}
+\input{sections/supp.table.tex}
+
+
+
+
+% Include references
+\clearpage
+% CUHK recommend single-spaced references
+\setstretch{1}
+\bibliography{ref/main}
+
+\end{document}
